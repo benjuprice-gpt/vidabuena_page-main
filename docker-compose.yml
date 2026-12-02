@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vidabuena-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5000:5000"
+    restart: always
+    networks:
+      - vidabuena-network
+
+  react-dev:
+    build:
+      context: ./frontend      
+      dockerfile: Dockerfile    
+    container_name: vidabuena-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app:cached
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    command: ["npm", "run", "dev", "--", "--host"]
+    depends_on:
+      - backend
+    networks:
+      - vidabuena-network
+
+networks:
+  vidabuena-network:
+    driver: bridge

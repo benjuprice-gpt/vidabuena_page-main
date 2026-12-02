@@ -1,0 +1,132 @@
+<!-- public/index.html -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vida Sana | Compañía de medicina prepagada</title>
+    <meta name="description" content="Vida Sana ofrece seguros médicos, planes de salud y asistencia integral para ti y tu familia. Atención confiable en todo Ecuador.">
+    <meta name="keywords" content="seguros médicos, planes de salud, asistencia médica, aseguradora Ecuador, seguro familiar, Vida Sana, cobertura médica">
+    <meta name="robots" content="index, follow" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="Vida Sana | Aseguradora de asistencia médica" />
+    <meta property="og:description" content="Vida Sana te protege con planes de salud, seguros médicos y asistencia integral. Atención confiable, cobertura nacional y respaldo profesional. ¡Asegura tu bienestar hoy!" />
+    <meta property="og:url" content="https://vidabuena.ec/" />
+    <meta property="og:type" content="website" />
+    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+<!-- ===== ALMA · asesora virtual VidaSana (marco + widget ElevenLabs) ===== -->
+<style>
+/* ALMA: marco propio que envuelve al widget de ElevenLabs (el widget no se modifica).
+   Las variables --wr/--wb/--ww/--wh/--wz se ajustan por JS a la posición real del widget. */
+.vsalma{position:fixed;right:calc(var(--wr,30px) - 10px);bottom:max(4px,calc(var(--wb,32px) - 26px));z-index:var(--wz,2147483646);width:calc(var(--ww,265px) + 20px);box-sizing:border-box;padding-bottom:calc(var(--wh,104px) + 36px);border-radius:26px;background:linear-gradient(180deg,#BFE3F3 0%,#DDEFF8 55%,#EAF5FA 100%);box-shadow:0 16px 40px rgba(13,61,96,.28);animation:vsalmaIn .45s ease-out;pointer-events:none}
+.vsalma[hidden]{display:none}
+/* el widget y el marco siempre por encima del contenido de la página */
+elevenlabs-convai{position:fixed;z-index:2147483647}
+.vsalma__x{pointer-events:auto}
+.vsalma::before,.vsalma::after{content:"";position:absolute;left:18px;width:20px;height:4px;border-radius:4px;background:#1A8CB6;transform:rotate(-58deg);opacity:.85}
+.vsalma::before{top:34px}
+.vsalma::after{top:52px;left:12px;transform:rotate(-20deg)}
+.vsalma__photo{height:200px;border-radius:26px 26px 0 0;overflow:hidden}
+.vsalma__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.vsalma__x{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#0D3D60;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(13,61,96,.25)}
+.vsalma__x:hover{background:#F2F6F9}
+.vsalma__bubble{position:relative;margin:-30px 14px 0;background:#fff;border-radius:18px;padding:11px 16px;box-shadow:0 8px 22px rgba(13,61,96,.18);font-family:Manrope,Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.vsalma__bubble strong{display:block;font:800 19px/1.2 Manrope,Inter,system-ui,Arial,sans-serif;color:#0D3D60}
+.vsalma__bubble strong span{color:#1A8CB6}
+.vsalma__bubble small{display:block;margin-top:2px;font-size:13px;color:#4A5A68}
+@keyframes vsalmaIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vsalma{animation:none}}
+@media print{.vsalma{display:none}}
+/* adaptación a tablets, celulares y pantallas bajas */
+@media (max-width:768px){
+  .vsalma{border-radius:22px}
+  .vsalma__photo{height:170px;border-radius:22px 22px 0 0}
+  .vsalma__x{width:40px;height:40px;top:6px;right:6px;font-size:24px}
+}
+@media (max-width:600px){
+  .vsalma__photo{height:130px}
+  .vsalma__bubble{margin:-24px 12px 0;padding:9px 14px}
+  .vsalma__bubble strong{font-size:17px}
+  .vsalma__bubble small{font-size:12px}
+}
+@media (max-height:520px){
+  .vsalma::before,.vsalma::after{display:none}
+  .vsalma__photo{display:none}
+  .vsalma__bubble{margin:10px 12px 0}
+  .vsalma__x{top:4px;right:4px}
+}
+
+.vsalma,.vsalma *{box-sizing:border-box}
+.vsalma img{max-width:none;margin:0;border:0}
+.vsalma__x{padding:0;margin:0;font-family:Arial,sans-serif}
+.vsalma__bubble strong,.vsalma__bubble small{margin:0;text-transform:none;letter-spacing:0}
+</style>
+
+<div class="vsalma" id="vsalma" hidden>
+  <button type="button" class="vsalma__x" id="vsalma-x" aria-label="Cerrar mensaje de ALMA">&times;</button>
+  <div class="vsalma__photo"><img src="/images/alma.webp" alt="ALMA, asesora virtual de VidaSana" width="520" height="645"></div>
+  <div class="vsalma__bubble"><strong>¡Hola! Soy <span>ALMA</span></strong><small>Tu asesora virtual de VidaSana.</small></div>
+</div>
+
+<elevenlabs-convai agent-id="agent_5501kqzpk90af8e8wf4ayd7bk03c"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
+<script>
+/* ALMA: marco de bienvenida que se acopla a la posición real del widget; se oculta al cerrar o al usarlo */
+(function () {
+  var t = document.getElementById('vsalma'); if (!t) return;
+  /* Fase de pruebas: el marco aparece en cada carga. Para recordar el cierre durante la sesión, poner REMEMBER = true */
+  var REMEMBER = false;
+  var seen = false; try { seen = REMEMBER && sessionStorage.getItem('vsalmaC') === '1'; } catch (e) {}
+  if (seen) { t.remove(); return; }
+  function close() { try { if (REMEMBER) sessionStorage.setItem('vsalmaC', '1'); } catch (e) {} t.remove(); }
+  document.getElementById('vsalma-x').addEventListener('click', close);
+  var host = document.querySelector('elevenlabs-convai');
+  if (host) host.addEventListener('click', close);
+  var found = false;
+  function sync() {
+    try {
+      var root = host && host.shadowRoot; if (!root) return false;
+      var all = root.querySelectorAll('*');
+      for (var i = 0; i < all.length; i++) {
+        var cs = getComputedStyle(all[i]);
+        if (cs.position !== 'fixed') continue;
+        var r = all[i].getBoundingClientRect();
+        if (r.width < 150 || r.width > 480 || r.height < 60 || r.height > 360) continue;
+        var s = t.style, de = document.documentElement;
+        s.setProperty('--wr', Math.max(0, de.clientWidth - r.right) + 'px');
+        s.setProperty('--wb', Math.max(0, window.innerHeight - r.bottom) + 'px');
+        s.setProperty('--ww', r.width + 'px');
+        s.setProperty('--wh', r.height + 'px');
+        /* el marco debe quedar SIEMPRE por debajo del widget */
+        var zh = parseInt(getComputedStyle(host).zIndex, 10), zi = parseInt(cs.zIndex, 10);
+        var z = Math.max(isNaN(zh) ? -1 : zh, isNaN(zi) ? -1 : zi);
+        s.setProperty('--wz', z > 1 ? (z - 1) : 0);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  /* el marco se muestra en cuanto la foto está lista (sin esperar al widget); luego se ajusta a su posición real */
+  var shown = false;
+  function show() { if (shown || !document.body.contains(t)) return; shown = true; t.hidden = false; }
+  var img = t.querySelector('img');
+  if (img && !img.complete) { img.addEventListener('load', show); img.addEventListener('error', show); setTimeout(show, 2500); } else { show(); }
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (sync()) { found = true; clearInterval(iv); window.addEventListener('resize', sync); window.addEventListener('orientationchange', function(){ setTimeout(sync, 300); }); }
+    else if (tries >= 40) { clearInterval(iv); }
+  }, 250);
+})();
+</script>
+<!-- ===== fin ALMA ===== -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
